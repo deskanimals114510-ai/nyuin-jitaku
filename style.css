@@ -120,6 +120,9 @@ tbody th { min-width: 6.5em; }
 .hosp small { display: block; color: var(--sub); font-size: .87rem; }
 .hosp .on { background: #fff3b3; }
 .hosp tfoot td, .hosp tfoot th { font-weight: 700; border-top: 2px solid var(--ink); }
+.ryokin thead th { position: sticky; top: 0; z-index: 2; }
+.ryokin tbody th, .ryokin thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--card); overflow-wrap: anywhere; }
+.ryokin thead th:first-child { z-index: 3; background: #e3eeec; }
 .goods { list-style: none; margin: 16px 0; }
 .goods li { background: var(--card); border: 1px solid var(--line); padding: 16px 20px 18px; margin: 14px 0; }
 .goods h3 { margin: 0; }
@@ -148,6 +151,8 @@ tbody th { min-width: 6.5em; }
 @media (max-width: 699px) {
   th, td, tbody th { padding: 9px 7px; min-width: 3em; }
   .hosp tbody th, .hosp thead th:first-child, .hosp tfoot th { min-width: min(7.6em, 34vw); max-width: min(7.6em, 34vw); }
+  .ryokin tbody th, .ryokin thead th:first-child { min-width: min(7.6em, 34vw); max-width: min(7.6em, 34vw); }
+  .ryokin td { min-width: 6em; }
   .scroll.tall { max-height: 75vh; }
 }
 @media (forced-colors: active) { .chip input:checked + span { border-width: 4px; } }
@@ -171,6 +176,7 @@ tbody th { min-width: 6.5em; }
   .hosp small { font-size: 7pt; }
   .hosp tfoot { display: table-row-group; }
   .hosp th, .hosp td { position: static !important; min-width: 0 !important; padding: 2px 4px; }
+  .ryokin th { position: static !important; }
   .tool { display: block; margin: 0; }
   .sheet { border: 0; padding: 0; columns: 2; column-gap: 9mm; }
   .sheet-head { column-span: all; }
