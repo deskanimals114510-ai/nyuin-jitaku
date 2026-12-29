@@ -58,6 +58,6 @@
     if (window.gtag) window.gtag('event', 'list_print');
     window.print();
   });
-  document.querySelector('.acts').hidden = false;
+  document.querySelectorAll('.acts, .keep').forEach((el) => { el.hidden = false; });
   update();
 })();
