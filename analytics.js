@@ -1,7 +1,7 @@
 // GA4計測。ローカル開発サーバーからのアクセスは除外し、本番GA4へのダミーpageview記録を防ぐ。
-// 測定IDは、GA4のストリームを作ってから入れる(空の間は何も送らない)。
+// GA4のプロパティ549448334、ストリーム「入院じたく帖」。広告向けの利用(シグナル・パーソナライズ)は断る。
 (function () {
-  const GA_MEASUREMENT_ID = '';
+  const GA_MEASUREMENT_ID = 'G-6P1PR3N9CV';
   const host = location.hostname;
   const isLocalDev = ['localhost', '127.0.0.1', '[::1]', ''].includes(host) || host.endsWith('.local') ||
     /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host); // スマホ実機確認のLAN内アドレスも除外
@@ -13,7 +13,11 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
-  window.gtag('config', GA_MEASUREMENT_ID, { page_location: location.href });
+  window.gtag('config', GA_MEASUREMENT_ID, {
+    page_location: location.origin + location.pathname + location.search,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
 
   // 外部リンクのクリックを計測。Amazonはamazon_click(どの持ち物・どの商品・どのページから)で分けて数える。
   // 全リンクのtagがtinywonders-22で他サイトと共通のため、Amazon側のレポートだけではこのサイトの効果が分からない。
