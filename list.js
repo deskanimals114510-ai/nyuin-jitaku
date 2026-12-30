@@ -32,6 +32,16 @@
     const opt = shown.length - must.length;
     const left = must.filter((b) => !b.checked).length;
     document.getElementById('left').textContent = (left ? `あと${left}種類(全部で${must.length}種類)` : '全部そろいました') + `。ほかに「使う人だけ」が${opt}種類`;
+    // バッグの絵を、リストの物と数に合わせる
+    document.querySelectorAll('.it').forEach((it) => {
+      const box = boxes.find((b) => b.dataset.id === it.dataset.for);
+      const li = box.closest('.item');
+      it.hidden = li.hidden;
+      it.classList.toggle('in', box.checked);
+      const n = 'many' in it.dataset ? Number(li.querySelector('.qty').textContent.match(/\d+/g).pop()) : 1;
+      while (it.children.length > n) it.lastElementChild.remove();
+      while (it.children.length < n) it.append(it.firstElementChild.cloneNode(true));
+    });
   }
 
   function save() {
@@ -58,6 +68,9 @@
     if (window.gtag) window.gtag('event', 'list_print');
     window.print();
   });
+  // PCで横についてくるバッグの、下が画面から切れないように高さを渡す
+  const bag = document.querySelector('.bag');
+  if (window.ResizeObserver) new ResizeObserver(() => bag.style.setProperty('--bag', `${bag.offsetHeight}px`)).observe(bag);
   document.querySelectorAll('.acts, .keep').forEach((el) => { el.hidden = false; });
   update();
 })();
