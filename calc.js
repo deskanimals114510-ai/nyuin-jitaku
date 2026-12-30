@@ -23,7 +23,13 @@
     const later = a >= b ? '' : cross <= 120 ? `${cross}日目からは、ずっと買う方が安くなります。` : 'この料金だと、120日たっても借りる方が安いか、同じです。';
     $('c-ans').textContent = `借りると${yen(a)}、買うと${yen(b)}。${win}${later}`;
   }
-  $('calc').addEventListener('input', run);
+  // 読み上げは、入力が止まってから1回だけ(1文字ごとに途中の金額を読まないように)
+  let timer;
+  $('calc').addEventListener('input', () => {
+    run();
+    clearTimeout(timer);
+    timer = setTimeout(() => { $('c-say').textContent = $('c-ans').textContent; }, 800);
+  });
   $('calc').addEventListener('submit', (e) => e.preventDefault());
   run();
 })();

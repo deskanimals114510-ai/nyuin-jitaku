@@ -114,7 +114,7 @@ figcaption { font-weight: 700; margin-bottom: 8px; }
 .bars > ul > li + li { border-top: 1px solid var(--line); }
 .bars .d { margin: 0 0 4px; line-height: 1.6; }
 .bars .d > b { font-size: 1.25rem; margin-right: 6px; }
-.bars ul ul li { display: grid; grid-template-columns: 6.4em minmax(0, 1fr) 4.9em; gap: 10px; align-items: center; font-size: 1rem; line-height: 1.8; }
+.bars ul ul li { display: grid; grid-template-columns: 6.4em minmax(0, 1fr) 5.2em; gap: 10px; align-items: center; font-size: 1rem; line-height: 1.8; }
 .bars .num { text-align: right; }
 .bars i { height: 16px; width: var(--w); border-radius: 0 4px 4px 0; background: var(--edge); }
 .bars .r i { background: var(--green); }
@@ -133,7 +133,7 @@ figcaption { font-weight: 700; margin-bottom: 8px; }
 .toc ol { padding-left: 1.9em; }
 @media (min-width: 560px) { .toc ol { columns: 2; column-gap: 2.4em; } }
 .toc li { padding: 1px 0; }
-.toc a { display: inline-block; padding: 7px 0; }
+.toc a { display: block; width: fit-content; padding: 7px 0; }
 .toc mark { background: none; font-weight: 400; }
 .stat { display: grid; grid-template-columns: 7em minmax(0, 202px); gap: 4px 18px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .stat > div { grid-column: 1 / -1; }
@@ -181,7 +181,7 @@ tbody th { min-width: 6.5em; }
 .goods p { margin: 6px 0; }
 .goods .g-lead { font-weight: 700; }
 .goods dl { margin: 10px 0; font-size: 1rem; line-height: 1.65; }
-.goods dl div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 10px; border-top: 1px solid var(--line); padding: 6px 0; }
+.goods dl div { display: grid; grid-template-columns: minmax(0, min(7em, 40%)) minmax(0, 1fr); gap: 10px; border-top: 1px solid var(--line); padding: 6px 0; }
 .goods dt { color: var(--sub); }
 .goods dd { margin: 0; }
 .links a:not(.buy) { padding: 8px 0; }
@@ -314,7 +314,9 @@ main { overflow-x: clip; }
 .pocket::after { content: ""; position: absolute; inset: auto -100vmax 7px; border-top: 2px dashed var(--stitch); }
 .pocket a, .pocket .updated { color: #fff; }
 .pocket .updated { margin: 10px 100px 4px 0; line-height: 1.6; min-height: 54px; }
-.pocket .crumb { margin-bottom: 8px; }
+.pocket .crumb { margin: -6px 0 2px; }
+.pocket .crumb a { display: inline-block; padding: 6px 0; }
+.pocket .updated .nb { white-space: normal; display: inline-block; }
 .pocket :focus-visible { outline-color: var(--mark); }
 .big { position: absolute; right: 0; bottom: 12px; width: 88px; height: 88px; stroke-width: 1.5; --s: var(--mark); }
 .quick, .answer { position: relative; border-radius: 22px 22px 4px 4px; padding-top: 22px; margin-top: 20px; }
@@ -347,9 +349,8 @@ main { overflow-x: clip; }
   .pair .how, .pair .scene { margin-top: 0; }
   .mouth { padding: 46px 40px 0; }
   .pocket { padding-top: 24px; }
-  .big { width: 116px; height: 116px; }
-  .big { right: -140px; bottom: 16px; }
   .bag { position: sticky; top: min(20px, calc(100vh - var(--bag, 1180px) - 20px)); }
 }
+@media (min-width: 1040px) { .big { width: 116px; height: 116px; right: -140px; bottom: 16px; } .wide .big { right: 0; } }
 @media (forced-colors: active) { .ic, .big { forced-color-adjust: none; background: #fff; } .site-header li a:not([aria-current]) { border-bottom-color: Canvas; } .body, .mini, .inside { border: 2px solid; } .chip input:checked + span { outline: 3px solid; } }
-@media print { .on-paper { display: block; font-size: 8.5pt; margin: 3px 0; } .scene { display: none; } .bag { display: none !important; } .pocket { color: #000; box-shadow: none; } .big, .mini { display: none; } .pocket .updated { color: #000; } }
+@media print { .on-paper { display: block; font-size: 8.5pt; margin: 3px 0; } .scene { display: none; } .bag { display: none !important; } .pocket { color: #000; background: none; box-shadow: none; } .pocket a { color: #000; } .art h2, .art h3, .cap, figcaption { break-after: avoid; } .art h2 { margin-top: 24px; } .goods li, .figs, .stat, .box, .calc, tr { break-inside: avoid; } .flow ol > li + li::before { display: none; } .big, .mini { display: none; } .pocket .updated { color: #000; } }
